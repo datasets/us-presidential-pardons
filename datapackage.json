@@ -1,0 +1,982 @@
+{
+  "name": "us-presidential-pardons",
+  "title": "US Presidential Pardons and Commutations by President",
+  "description": "Joe Biden granted clemency about 4,200 times in four years, more than any other US president since 1900; Franklin Roosevelt did so about 3,700 times in twelve. Pardons, commutations and petitions by president and fiscal year, leaving out mass pardons by proclamation.",
+  "keywords": [
+    "presidential pardons by president",
+    "how many pardons did each president grant",
+    "presidential commutations",
+    "most pardons by a president",
+    "clemency statistics",
+    "pardon petitions granted and denied",
+    "trump pardons number",
+    "biden commutations number"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US federal government work: information on Department of Justice websites is in the public domain and may be copied and distributed without permission",
+      "path": "https://www.justice.gov/legalpolicies"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Department of Justice, Office of the Pardon Attorney: Clemency Statistics",
+      "path": "https://www.justice.gov/pardon/clemency-statistics"
+    },
+    {
+      "title": "US Department of Justice, Office of the Pardon Attorney: Clemency Grants by President Donald J. Trump (2025-Present)",
+      "path": "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present"
+    },
+    {
+      "title": "Federal Register: Proclamation 10887 and the other mass pardons linked in mass-clemency.csv",
+      "path": "https://www.govinfo.gov/content/pkg/FR-2025-01-29/html/2025-01950.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 240,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "clemency-by-president": {
+          "key": "president_number",
+          "maxKeyLoss": 0
+        },
+        "clemency-by-fiscal-year": {
+          "key": [
+            "president_number",
+            "fiscal_year"
+          ],
+          "maxKeyLoss": 0
+        },
+        "petitions-by-type": {
+          "key": [
+            "president_number",
+            "fiscal_year",
+            "petition_type"
+          ],
+          "maxKeyLoss": 0
+        },
+        "grants-since-2025": {
+          "key": "date",
+          "dateField": "date"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "clemency-by-president",
+      "path": "data/clemency-by-president.csv",
+      "title": "Clemency by president since 1900",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "president_number"
+        ],
+        "fields": [
+          {
+            "name": "president_number",
+            "type": "integer",
+            "description": "Order of the presidency. Donald Trump has two: 45 and 47."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President's name."
+          },
+          {
+            "name": "first_fiscal_year",
+            "type": "integer",
+            "description": "First fiscal year counted for this president. McKinley's starts in 1900, three years into his presidency."
+          },
+          {
+            "name": "last_fiscal_year",
+            "type": "integer",
+            "description": "Last fiscal year counted."
+          },
+          {
+            "name": "months_covered",
+            "type": "number",
+            "description": "Months the counts cover. Before 1945 whole fiscal years go to one president, so this differs from time in office."
+          },
+          {
+            "name": "pardons",
+            "type": "integer",
+            "description": "Pardons granted in the period."
+          },
+          {
+            "name": "commutations",
+            "type": "integer",
+            "description": "Commutations (sentences shortened) granted in the period."
+          },
+          {
+            "name": "respites",
+            "type": "integer",
+            "description": "Respites (sentences postponed). Counted until fiscal 1945; blank later."
+          },
+          {
+            "name": "remissions",
+            "type": "integer",
+            "description": "Remissions (fines or forfeitures cancelled). Headed R in Justice's tables from 1964."
+          },
+          {
+            "name": "clemency_total",
+            "type": "integer",
+            "description": "All grants: pardons, commutations, respites and remissions."
+          },
+          {
+            "name": "clemency_per_year",
+            "type": "number",
+            "description": "All grants divided by years covered. Calculated by DataHub."
+          },
+          {
+            "name": "petitions_received",
+            "type": "integer",
+            "description": "Petitions received in the period; blank where Justice has not published it."
+          },
+          {
+            "name": "petitions_denied_or_closed",
+            "type": "integer",
+            "description": "Petitions denied, or closed without presidential action."
+          },
+          {
+            "name": "grant_share",
+            "type": "number",
+            "description": "Grants for every 100 petitions settled: grants divided by grants plus petitions denied or closed without presidential action. Calculated by DataHub."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Justice page the counts come from: the clemency statistics table, or the list of clemency grants for the second Trump term."
+          },
+          {
+            "name": "as_of",
+            "type": "date",
+            "description": "Date Justice last updated that page."
+          }
+        ]
+      }
+    },
+    {
+      "name": "clemency-by-fiscal-year",
+      "path": "data/clemency-by-fiscal-year.csv",
+      "title": "Clemency and petitions by president and fiscal year, 1900 to January 2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "president_number",
+          "fiscal_year"
+        ],
+        "fields": [
+          {
+            "name": "president_number",
+            "type": "integer",
+            "description": "Order of the presidency. Donald Trump has two: 45 and 47."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President's name."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "US government fiscal year, named for the year it ends in: July to June until 1976, October to September since."
+          },
+          {
+            "name": "months",
+            "type": "number",
+            "description": "Months of the fiscal year the row covers. Years of handover are split between presidents from 1945; fiscal 1976 has 15 months because the year-end moved from June to September."
+          },
+          {
+            "name": "petitions_pending",
+            "type": "integer",
+            "description": "Petitions pending at the start of the period, including those left by earlier presidents."
+          },
+          {
+            "name": "petitions_received",
+            "type": "integer",
+            "description": "Petitions received in the period."
+          },
+          {
+            "name": "pardons",
+            "type": "integer",
+            "description": "Pardons granted in the period."
+          },
+          {
+            "name": "commutations",
+            "type": "integer",
+            "description": "Commutations (sentences shortened) granted in the period."
+          },
+          {
+            "name": "respites",
+            "type": "integer",
+            "description": "Respites (sentences postponed). Counted until fiscal 1945; blank later."
+          },
+          {
+            "name": "remissions",
+            "type": "integer",
+            "description": "Remissions (fines or forfeitures cancelled). Headed R in Justice's tables from 1964."
+          },
+          {
+            "name": "clemency_total",
+            "type": "integer",
+            "description": "All grants: pardons, commutations, respites and remissions."
+          },
+          {
+            "name": "petitions_denied",
+            "type": "integer",
+            "description": "Petitions denied. Blank from fiscal 1945 to January 1977, when Justice gives denied and closed together."
+          },
+          {
+            "name": "petitions_closed",
+            "type": "integer",
+            "description": "Petitions closed without presidential action, for example withdrawn or ineligible. Blank for the same years."
+          },
+          {
+            "name": "petitions_denied_or_closed",
+            "type": "integer",
+            "description": "Petitions denied or closed, added together."
+          },
+          {
+            "name": "grant_share",
+            "type": "number",
+            "description": "Grants for every 100 petitions settled: grants divided by grants plus petitions denied or closed without presidential action. Calculated by DataHub. Blank where nothing was settled."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Where the row differs from Justice's table, or covers months under another president."
+          }
+        ]
+      }
+    },
+    {
+      "name": "petitions-by-type",
+      "path": "data/petitions-by-type.csv",
+      "title": "Petitions for pardon and for commutation separately, from 1967",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "president_number",
+          "fiscal_year",
+          "petition_type"
+        ],
+        "fields": [
+          {
+            "name": "president_number",
+            "type": "integer",
+            "description": "Order of the presidency. Donald Trump has two: 45 and 47."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President's name."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "US government fiscal year, named for the year it ends in: July to June until 1976, October to September since."
+          },
+          {
+            "name": "months",
+            "type": "number",
+            "description": "Months of the fiscal year the row covers. Years of handover are split between presidents from 1945; fiscal 1976 has 15 months because the year-end moved from June to September."
+          },
+          {
+            "name": "petition_type",
+            "type": "string",
+            "description": "pardon or commutation."
+          },
+          {
+            "name": "petitions_pending",
+            "type": "integer",
+            "description": "Petitions of this type pending at the start of the period."
+          },
+          {
+            "name": "petitions_received",
+            "type": "integer",
+            "description": "Petitions of this type received."
+          },
+          {
+            "name": "granted",
+            "type": "integer",
+            "description": "Pardons or commutations granted."
+          },
+          {
+            "name": "petitions_denied",
+            "type": "integer",
+            "description": "Petitions denied; blank before 20 January 1977."
+          },
+          {
+            "name": "petitions_closed",
+            "type": "integer",
+            "description": "Petitions closed without presidential action; blank before 20 January 1977."
+          },
+          {
+            "name": "petitions_denied_or_closed",
+            "type": "integer",
+            "description": "Petitions denied or closed, added together."
+          },
+          {
+            "name": "petitions_pending_end",
+            "type": "integer",
+            "description": "Petitions pending at the end of the period; given from January 2017."
+          }
+        ]
+      }
+    },
+    {
+      "name": "grants-since-2025",
+      "path": "data/grants-since-2025.csv",
+      "title": "Grants by date in Donald Trump's second term",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the grants."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "US government fiscal year, named for the year it ends in: July to June until 1976, October to September since."
+          },
+          {
+            "name": "pardons",
+            "type": "integer",
+            "description": "Pardons listed for that date."
+          },
+          {
+            "name": "commutations",
+            "type": "integer",
+            "description": "Commutations listed for that date."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mass-clemency",
+      "path": "data/mass-clemency.csv",
+      "title": "Large grants by proclamation or special board that the counts leave out",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "president"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the proclamation."
+          },
+          {
+            "name": "president",
+            "type": "string",
+            "description": "President's name."
+          },
+          {
+            "name": "action",
+            "type": "string",
+            "description": "What was granted, and for what."
+          },
+          {
+            "name": "proclamation",
+            "type": "integer",
+            "description": "Proclamation number."
+          },
+          {
+            "name": "people",
+            "type": "integer",
+            "description": "Best official count of people found; blank where there is none. Each counts something different: read people_basis."
+          },
+          {
+            "name": "people_basis",
+            "type": "string",
+            "description": "What the number counts and who published it."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Text of the proclamation."
+          },
+          {
+            "name": "people_source_url",
+            "type": "string",
+            "description": "Where the number comes from."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "clemency-by-president",
+      "title": "Joe Biden granted 4,165 commutations, more than twice any other president since 1900",
+      "description": "Grants of clemency by each president. Mass pardons by proclamation are not counted. Trump's second term runs from January 2025 to Justice's latest list.",
+      "resources": [
+        "clemency-by-president"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 520,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.president_number)",
+            "as": "num"
+          },
+          {
+            "calculate": "[\"McKinley (from 1900)\", \"T. Roosevelt\", \"Taft\", \"Wilson\", \"Harding\", \"Coolidge\", \"Hoover\", \"F. Roosevelt\", \"Truman\", \"Eisenhower\", \"Kennedy\", \"Johnson\", \"Nixon\", \"Ford\", \"Carter\", \"Reagan\", \"G.H.W. Bush\", \"Clinton\", \"G.W. Bush\", \"Obama\", \"Trump, first term\", \"Biden\", \"Trump, second term so far\"][datum.num - 25]",
+            "as": "who"
+          },
+          {
+            "calculate": "toNumber(datum.commutations)",
+            "as": "c"
+          },
+          {
+            "calculate": "toNumber(datum.pardons)",
+            "as": "p"
+          },
+          {
+            "calculate": "(toNumber(datum.respites) || 0) + (toNumber(datum.remissions) || 0)",
+            "as": "o"
+          },
+          {
+            "calculate": "datum.c + datum.p + datum.o",
+            "as": "total"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "who",
+            "type": "nominal",
+            "sort": [
+              "McKinley (from 1900)",
+              "T. Roosevelt",
+              "Taft",
+              "Wilson",
+              "Harding",
+              "Coolidge",
+              "Hoover",
+              "F. Roosevelt",
+              "Truman",
+              "Eisenhower",
+              "Kennedy",
+              "Johnson",
+              "Nixon",
+              "Ford",
+              "Carter",
+              "Reagan",
+              "G.H.W. Bush",
+              "Clinton",
+              "G.W. Bush",
+              "Obama",
+              "Trump, first term",
+              "Biden",
+              "Trump, second term so far"
+            ],
+            "axis": {
+              "title": null,
+              "labelLimit": 200,
+              "ticks": false,
+              "domain": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "fold": [
+                  "c",
+                  "p",
+                  "o"
+                ],
+                "as": [
+                  "key",
+                  "n"
+                ]
+              },
+              {
+                "calculate": "datum.key == 'c' ? 'Commutations' : datum.key == 'p' ? 'Pardons' : 'Respites and remissions'",
+                "as": "kind"
+              },
+              {
+                "calculate": "datum.key == 'c' ? 0 : datum.key == 'p' ? 1 : 2",
+                "as": "ord"
+              }
+            ],
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "x": {
+                "field": "n",
+                "type": "quantitative",
+                "stack": "zero",
+                "scale": {
+                  "domain": [
+                    0,
+                    4700
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Grants of clemency",
+                  "format": ",d",
+                  "values": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000
+                  ]
+                }
+              },
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Commutations",
+                    "Pardons",
+                    "Respites and remissions"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#d1d5db"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "order": {
+                "field": "ord",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "who",
+                  "title": "President"
+                },
+                {
+                  "field": "kind",
+                  "title": "Type"
+                },
+                {
+                  "field": "n",
+                  "title": "Grants",
+                  "format": ",d"
+                },
+                {
+                  "field": "total",
+                  "title": "All types",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "color": "#374151"
+            },
+            "encoding": {
+              "x": {
+                "field": "total",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "total",
+                "type": "quantitative",
+                "format": ",d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "grant-share",
+      "title": "Presidents granted about 3 in 10 petitions they settled before 1980, and about 1 in 20 from 1990 to 2019",
+      "description": "Grants for every 100 petitions granted, denied or closed, by fiscal year and by decade. The last decade stops in January 2025.",
+      "resources": [
+        "clemency-by-fiscal-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.fiscal_year) ? utcyear(datum.fiscal_year) : toNumber(datum.fiscal_year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.clemency_total)",
+            "as": "g"
+          },
+          {
+            "calculate": "toNumber(datum.petitions_denied_or_closed)",
+            "as": "r"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "g",
+                    "as": "gs"
+                  },
+                  {
+                    "op": "sum",
+                    "field": "r",
+                    "as": "rs"
+                  }
+                ],
+                "groupby": [
+                  "yr"
+                ]
+              },
+              {
+                "calculate": "100 * datum.gs / (datum.gs + datum.rs)",
+                "as": "share"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1899,
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Fiscal year",
+                  "format": "d",
+                  "values": [
+                    1900,
+                    1920,
+                    1940,
+                    1960,
+                    1980,
+                    2000,
+                    2020
+                  ]
+                }
+              },
+              "y": {
+                "field": "share",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                },
+                "axis": {
+                  "title": "Grants per 100 petitions settled"
+                }
+              },
+              "color": {
+                "datum": "Each year",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Each decade",
+                    "Each year"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Fiscal year",
+                  "format": "d"
+                },
+                {
+                  "field": "gs",
+                  "title": "Grants",
+                  "format": ",d"
+                },
+                {
+                  "field": "share",
+                  "title": "Per 100 settled",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "floor(datum.yr / 10) * 10",
+                "as": "dec"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "g",
+                    "as": "gs"
+                  },
+                  {
+                    "op": "sum",
+                    "field": "r",
+                    "as": "rs"
+                  },
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ],
+                "groupby": [
+                  "dec"
+                ]
+              },
+              {
+                "calculate": "100 * datum.gs / (datum.gs + datum.rs)",
+                "as": "share"
+              },
+              {
+                "calculate": "datum.dec - 0.3",
+                "as": "x1"
+              },
+              {
+                "calculate": "min(datum.dec + 9.3, datum.last + 0.3)",
+                "as": "x2"
+              },
+              {
+                "calculate": "(datum.x1 + datum.x2) / 2",
+                "as": "mid"
+              },
+              {
+                "calculate": "datum.dec + 's'",
+                "as": "name"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "rule",
+                  "strokeWidth": 3.5
+                },
+                "encoding": {
+                  "x": {
+                    "field": "x1",
+                    "type": "quantitative",
+                    "scale": {
+                      "domainMin": 1899,
+                      "nice": false
+                    },
+                    "axis": {
+                      "title": "Fiscal year",
+                      "format": "d",
+                      "values": [
+                        1900,
+                        1920,
+                        1940,
+                        1960,
+                        1980,
+                        2000,
+                        2020
+                      ]
+                    }
+                  },
+                  "x2": {
+                    "field": "x2"
+                  },
+                  "y": {
+                    "field": "share",
+                    "type": "quantitative",
+                    "scale": {
+                      "domain": [
+                        0,
+                        60
+                      ]
+                    },
+                    "axis": {
+                      "title": "Grants per 100 petitions settled"
+                    }
+                  },
+                  "color": {
+                    "datum": "Each decade",
+                    "type": "nominal",
+                    "title": null,
+                    "scale": {
+                      "domain": [
+                        "Each decade",
+                        "Each year"
+                      ],
+                      "range": [
+                        "#111827",
+                        "#8b929d"
+                      ]
+                    },
+                    "legend": {
+                      "orient": "top",
+                      "symbolType": "stroke"
+                    }
+                  },
+                  "tooltip": [
+                    {
+                      "field": "name",
+                      "title": "Decade"
+                    },
+                    {
+                      "field": "gs",
+                      "title": "Grants",
+                      "format": ",d"
+                    },
+                    {
+                      "field": "share",
+                      "title": "Per 100 settled",
+                      "format": ".1f"
+                    }
+                  ]
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "dy": -9,
+                  "fontWeight": "bold",
+                  "color": "#111827",
+                  "stroke": "white",
+                  "strokeWidth": 3
+                },
+                "encoding": {
+                  "x": {
+                    "field": "mid",
+                    "type": "quantitative",
+                    "scale": {
+                      "domainMin": 1899,
+                      "nice": false
+                    },
+                    "axis": {
+                      "title": "Fiscal year",
+                      "format": "d",
+                      "values": [
+                        1900,
+                        1920,
+                        1940,
+                        1960,
+                        1980,
+                        2000,
+                        2020
+                      ]
+                    }
+                  },
+                  "y": {
+                    "field": "share",
+                    "type": "quantitative",
+                    "scale": {
+                      "domain": [
+                        0,
+                        60
+                      ]
+                    },
+                    "axis": {
+                      "title": "Grants per 100 petitions settled"
+                    }
+                  },
+                  "text": {
+                    "field": "share",
+                    "type": "quantitative",
+                    "format": ".0f"
+                  }
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "dy": -9,
+                  "fontWeight": "bold",
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "x": {
+                    "field": "mid",
+                    "type": "quantitative",
+                    "scale": {
+                      "domainMin": 1899,
+                      "nice": false
+                    },
+                    "axis": {
+                      "title": "Fiscal year",
+                      "format": "d",
+                      "values": [
+                        1900,
+                        1920,
+                        1940,
+                        1960,
+                        1980,
+                        2000,
+                        2020
+                      ]
+                    }
+                  },
+                  "y": {
+                    "field": "share",
+                    "type": "quantitative",
+                    "scale": {
+                      "domain": [
+                        0,
+                        60
+                      ]
+                    },
+                    "axis": {
+                      "title": "Grants per 100 petitions settled"
+                    }
+                  },
+                  "text": {
+                    "field": "share",
+                    "type": "quantitative",
+                    "format": ".0f"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

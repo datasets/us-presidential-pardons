@@ -1,0 +1,24 @@
+president_number,president,first_fiscal_year,last_fiscal_year,months_covered,pardons,commutations,respites,remissions,clemency_total,clemency_per_year,petitions_received,petitions_denied_or_closed,grant_share,source,as_of
+25,William McKinley,1900,1901,24,291,123,6,26,446,223,1473,1028,30.3,Clemency statistics table,2025-01-23
+26,Theodore Roosevelt,1902,1909,96,668,363,9,59,1099,137.4,4513,3256,25.2,Clemency statistics table,2025-01-23
+27,William H. Taft,1910,1913,48,383,361,15,72,831,207.8,2111,1303,38.9,Clemency statistics table,2025-01-23
+28,Woodrow Wilson,1914,1921,96,1087,1366,226,148,2827,353.4,7454,4548,38.3,Clemency statistics table,2025-01-23
+29,Warren Harding,1922,1923,24,300,386,48,39,773,386.5,2461,1782,30.3,Clemency statistics table,2025-01-23
+30,Calvin Coolidge,1924,1929,72,773,773,19,126,1691,281.8,8046,6289,21.2,Clemency statistics table,2025-01-23
+31,Herbert Hoover,1930,1933,48,672,405,1,120,1198,299.5,4774,3370,26.2,Clemency statistics table,2025-01-23
+32,Franklin D. Roosevelt,1934,1945,141.5,2721,479,12,475,3687,312.7,13340,9574,27.8,Clemency statistics table,2025-01-23
+33,Harry S. Truman,1945,1953,93,1913,118,,13,2044,263.7,5030,2887,41.5,Clemency statistics table,2025-01-23
+34,Dwight D. Eisenhower,1953,1961,96,1110,47,,0,1157,144.6,4100,3179,26.7,Clemency statistics table,2025-01-23
+35,John F. Kennedy,1961,1964,34,472,100,,3,575,202.9,1749,831,40.9,Clemency statistics table,2025-01-23
+36,Lyndon B. Johnson,1964,1969,62,960,226,,1,1187,229.7,4537,2830,29.5,Clemency statistics table,2025-01-23
+37,Richard M. Nixon,1969,1975,67,863,60,,3,926,165.9,2591,2614,26.2,Clemency statistics table,2025-01-23
+38,Gerald R. Ford,1975,1977,29,382,22,,5,409,169.2,1527,900,31.2,Clemency statistics table,2025-01-23
+39,Jimmy Carter,1977,1981,48,534,29,,3,566,141.5,2627,2056,21.6,Clemency statistics table,2025-01-23
+40,Ronald Reagan,1981,1989,96,393,13,,0,406,50.8,3404,2804,12.6,Clemency statistics table,2025-01-23
+41,George H.W. Bush,1989,1993,48,74,3,,0,77,19.2,1466,1621,4.5,Clemency statistics table,2025-01-23
+42,William J. Clinton,1993,2001,96,396,61,,2,459,57.4,7489,4554,9.2,Clemency statistics table,2025-01-23
+43,George W. Bush,2001,2009,96,189,11,,0,200,25,11074,11914,1.7,Clemency statistics table,2025-01-23
+44,Barack H. Obama,2009,2017,96,212,1715,,0,1927,240.9,36544,25217,7.1,Clemency statistics table,2025-01-23
+45,Donald J. Trump,2017,2021,48,144,94,,0,238,59.5,12078,8303,2.8,Clemency statistics table,2025-01-23
+46,Joseph R. Biden,2021,2025,48,80,4165,,0,4245,1061.2,14867,23766,15.2,Clemency statistics table,2025-01-23
+47,Donald J. Trump (second term),2025,2027,22.8,201,31,,,232,122.1,,,,List of clemency grants,2026-12-14
