@@ -1,7 +1,7 @@
 {
   "name": "us-presidential-pardons",
   "title": "US Presidential Pardons and Commutations by President",
-  "description": "Joe Biden granted clemency about 4,200 times in four years, more than any other US president since 1900; Franklin Roosevelt did so about 3,700 times in twelve. Pardons, commutations and petitions by president and fiscal year, leaving out mass pardons by proclamation.",
+  "description": "Not counting mass pardons by proclamation or Gerald Ford's Vietnam clemency board, Joe Biden granted clemency about 4,200 times, more than any other US president since 1900. Pardons, commutations and petitions by president and fiscal year.",
   "keywords": [
     "presidential pardons by president",
     "how many pardons did each president grant",
@@ -427,7 +427,7 @@
     {
       "name": "clemency-by-president",
       "title": "Joe Biden granted 4,165 commutations, more than twice any other president since 1900",
-      "description": "Grants of clemency by each president. Mass pardons by proclamation are not counted. Trump's second term runs from January 2025 to Justice's latest list.",
+      "description": "Grants of clemency by each president. Not counted: mass pardons by proclamation, such as Carter's for draft offenders, Biden's for marijuana and Trump's for 6 January 2021, or Ford's clemency board. Trump's second term runs to Justice's latest list.",
       "resources": [
         "clemency-by-president"
       ],
