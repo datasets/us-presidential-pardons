@@ -24,7 +24,7 @@ Not counting mass pardons by proclamation or Gerald Ford's Vietnam clemency boar
 
 ## Source and licence
 
-US Department of Justice, Office of the Pardon Attorney: [Clemency Statistics](https://www.justice.gov/pardon/clemency-statistics) (updated 23 January 2025) and [Clemency Grants by President Donald J. Trump](https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present) (updated 14 December 2026), retrieved 23 December 2026. Justice says that, unless otherwise indicated, information on its websites "is in the public domain and may be copied and distributed without permission". See also [presidential vetoes](https://datahub.io/core/us-presidential-vetoes).
+US Department of Justice, Office of the Pardon Attorney: [Clemency Statistics](https://www.justice.gov/pardon/clemency-statistics) (updated 23 January 2025) and [Clemency Grants by President Donald J. Trump](https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present) (updated 14 December 2026), retrieved 23 December 2026. The second page has since lost its list: it was blank on 26 December 2026. Our copy from 23 December is in [`archive/`](https://github.com/datasets/us-presidential-pardons/tree/main/archive). Justice says that, unless otherwise indicated, information on its websites "is in the public domain and may be copied and distributed without permission". See also [presidential vetoes](https://datahub.io/core/us-presidential-vetoes).
 
 ## Upkeep
 
